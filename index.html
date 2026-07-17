@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سوری احمدی | Forever Shop</title>
+<meta name="description" content="کارت ویزیت دیجیتال سوری احمدی — سرپرست فروشگاه Forever Shop">
+
+<!-- ============================================================
+  راهنمای شخصی‌سازی سریع (این کامنت را می‌توانید حذف کنید):
+  1) عکس پروفایل: یک فایل به نام photo.jpg در کنار همین فایل
+     در ریپازیتوری گیت‌هاب آپلود کنید. خودکار جایگزین مونوگرام می‌شود.
+  2) بعد از انتشار در GitHub Pages، آدرس‌های "PAGE_URL_HERE" را در
+     پایین همین بخش <head> با لینک نهایی صفحه‌تان جایگزین کنید تا
+     پیش‌نمایش لینک در پیامک/تلگرام/واتساپ درست نمایش داده شود.
+============================================================= -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="سوری احمدی — Forever Shop">
+<meta property="og:description" content="کارت ویزیت دیجیتال | سرپرست فروش | تماس، واتساپ و اینستاگرام">
+<meta property="og:image" content="og-image.png">
+<meta property="og:url" content="PAGE_URL_HERE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سوری احمدی — Forever Shop">
+<meta name="twitter:description" content="کارت ویزیت دیجیتال | سرپرست فروش">
+<meta name="twitter:image" content="og-image.png">
+<meta name="theme-color" content="#0a0c0a">
+
+<link rel="icon" href="forever-icon-trim.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-0:#07090a;
+    --bg-1:#0e1a17;
+    --gold:#d4af37;
+    --gold-light:#f0d889;
+    --gold-deep:#8a6a1e;
+    --emerald:#123a34;
+    --ink:#f5f1e4;
+    --muted:#a8a296;
+    --glass:rgba(20,26,23,0.55);
+    --glass-brd:rgba(212,175,55,0.28);
+    --radius-card:28px;
+    --shadow-lg:0 30px 60px -20px rgba(0,0,0,0.7);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100dvh;
+    background:
+      radial-gradient(1100px 700px at 18% 8%, rgba(18,58,52,0.55), transparent 60%),
+      radial-gradient(900px 600px at 85% 90%, rgba(138,106,30,0.18), transparent 60%),
+      linear-gradient(160deg, var(--bg-0), var(--bg-1) 70%);
+    color:var(--ink);
+    font-family:'Vazirmatn', system-ui, sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:36px 16px;
+    overflow-x:hidden;
+  }
+  /* faint grain */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .stage{ perspective:1200px; width:100%; max-width:410px; position:relative; z-index:1; }
+
+  .card{
+    position:relative;
+    border-radius:var(--radius-card);
+    background:var(--glass);
+    border:1px solid var(--glass-brd);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    box-shadow:var(--shadow-lg);
+    padding:0 0 30px;
+    transform-style:preserve-3d;
+    transform:perspective(1000px) rotateX(0) rotateY(0);
+    transition:transform .25s ease-out;
+    overflow:hidden;
+  }
+  .card::after{ /* foil sheen following pointer */
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,20%), rgba(255,255,255,0.10), transparent 45%);
+    pointer-events:none;
+    opacity:0; transition:opacity .3s ease;
+    z-index:5;
+  }
+  .card.active::after{ opacity:1; }
+
+  .body-pad{ padding:0 28px; }
+
+  /* ---- hero photo ---- */
+  .hero{
+    position:relative;
+    width:100%; height:360px;
+    overflow:hidden;
+    opacity:0; animation:fadeIn .8s ease forwards;
+  }
+  .hero-img{ width:100%; height:100%; object-fit:cover; object-position:50% 12%; display:block; }
+  .hero-fallback{
+    width:100%; height:100%; display:none; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 50% 30%, var(--emerald), var(--bg-1) 70%);
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:600;
+    font-size:64px; color:var(--gold-light);
+  }
+  .hero-gradient{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(7,9,10,0.05) 0%, rgba(7,9,10,0.15) 45%, rgba(9,12,11,0.94) 92%);
+  }
+  .hero-logo{
+    position:absolute; top:18px; right:20px; width:46px; height:auto;
+    filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));
+    opacity:0; animation:fadeIn .7s .5s ease forwards;
+  }
+  .hero-text{
+    position:absolute; bottom:16px; left:0; right:0; text-align:center;
+    opacity:0; animation:fadeUp .7s .5s ease forwards;
+  }
+  .name-fa{ font-size:27px; font-weight:800; margin:0; letter-spacing:.2px; text-shadow:0 2px 10px rgba(0,0,0,.6); }
+  .name-en{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:500;
+    font-size:19px; color:var(--gold-light); margin:4px 0 0; direction:ltr;
+    text-shadow:0 2px 8px rgba(0,0,0,.6);
+  }
+
+  .role-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    margin:18px auto 0; padding:8px 18px;
+    border:1px solid var(--gold); border-radius:30px;
+    font-size:12px; letter-spacing:3px; color:var(--gold-light);
+    direction:ltr;
+    opacity:0; animation:fadeUp .7s .58s ease forwards;
+  }
+  .role-zone{ display:flex; justify-content:center; padding-top:22px; }
+  .role-sub{ text-align:center; font-size:12px; color:var(--muted); margin-top:6px; opacity:0; animation:fadeUp .7s .62s ease forwards;}
+
+  .divider{
+    display:flex; align-items:center; gap:10px;
+    margin:20px 0 24px; opacity:0; animation:fadeUp .7s .66s ease forwards;
+  }
+  .divider span:first-child, .divider span:last-child{ flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--gold-deep)); }
+  .divider span:last-child{ background:linear-gradient(90deg, var(--gold-deep), transparent); }
+  .divider img{ width:20px; height:auto; opacity:.95; }
+
+  .actions{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+    opacity:0; animation:fadeUp .7s .72s ease forwards;
+  }
+  .action{
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    padding:14px 6px; border-radius:16px;
+    border:1px solid var(--glass-brd); background:rgba(255,255,255,0.02);
+    color:var(--ink); text-decoration:none;
+    transition:transform .18s ease, border-color .18s ease, background .18s ease;
+  }
+  .action:active{ transform:scale(.96); }
+  .action:hover{ border-color:var(--gold); background:rgba(212,175,55,0.08); }
+  .action svg{ width:22px; height:22px; stroke:var(--gold-light); }
+  .action span{ font-size:11.5px; color:var(--muted); }
+
+  .cta{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    width:100%; margin-top:16px; padding:15px 18px;
+    border:none; border-radius:16px; cursor:pointer;
+    background:linear-gradient(120deg, var(--gold-deep), var(--gold) 45%, var(--gold-light) 100%);
+    color:#181205; font-weight:700; font-size:14.5px;
+    box-shadow:0 14px 26px -12px rgba(212,175,55,.55);
+    opacity:0; animation:fadeUp .7s .8s ease forwards, pulse 2.6s 2.2s ease-in-out 2;
+  }
+  .cta svg{ width:18px; height:18px; }
+
+  .qr-zone{
+    margin-top:26px; display:flex; flex-direction:column; align-items:center;
+    opacity:0; animation:fadeUp .7s .88s ease forwards;
+  }
+  .qr-frame{
+    position:relative; padding:14px; background:#f8f5ec; border-radius:18px;
+    box-shadow:0 14px 26px -12px rgba(0,0,0,.5);
+  }
+  .qr-frame img{ display:block; width:150px; height:150px; border-radius:6px; }
+  .corner{ position:absolute; width:16px; height:16px; border:2px solid var(--gold); }
+  .corner.tl{ top:-6px; right:-6px; border-left:none; border-bottom:none; }
+  .corner.tr{ top:-6px; left:-6px; border-right:none; border-bottom:none; }
+  .corner.bl{ bottom:-6px; right:-6px; border-left:none; border-top:none; }
+  .corner.br{ bottom:-6px; left:-6px; border-right:none; border-top:none; }
+  .qr-cap{ margin-top:12px; font-size:12px; color:var(--muted); text-align:center; max-width:220px; line-height:1.9; }
+
+  .share-row{
+    display:flex; justify-content:center; margin-top:22px;
+    opacity:0; animation:fadeUp .7s .94s ease forwards;
+  }
+  .share-btn{
+    display:flex; align-items:center; gap:8px;
+    background:none; border:1px solid var(--glass-brd); color:var(--muted);
+    padding:9px 18px; border-radius:30px; font-size:12.5px; cursor:pointer;
+    font-family:inherit;
+    transition:.18s ease;
+  }
+  .share-btn:hover{ color:var(--gold-light); border-color:var(--gold); }
+  .share-btn svg{ width:15px; height:15px; }
+
+  .footer{
+    margin-top:26px; text-align:center;
+    opacity:0; animation:fadeUp .7s 1s ease forwards;
+  }
+  .footer .brand-row{ display:flex; align-items:center; justify-content:center; gap:8px; }
+  .footer .brand-row img{ width:22px; height:auto; }
+  .footer .brand{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:17px; color:var(--gold-light); }
+  .footer .handle{ font-size:11px; color:var(--muted); margin-top:2px; direction:ltr; }
+
+  .toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:#141a17; border:1px solid var(--gold-deep); color:var(--gold-light);
+    padding:10px 18px; border-radius:30px; font-size:13px; opacity:0;
+    transition:.3s ease; pointer-events:none; z-index:50;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(14px);} to{ opacity:1; transform:translateY(0);} }
+  @keyframes fadeIn{ from{ opacity:0;} to{ opacity:1;} }
+  @keyframes pulse{ 0%,100%{ box-shadow:0 14px 26px -12px rgba(212,175,55,.55);} 50%{ box-shadow:0 14px 34px -8px rgba(212,175,55,.85);} }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition:none !important; }
+  }
+
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="card" id="card">
+
+    <div class="hero">
+      <img class="hero-img" id="heroImg" src="photo.jpg" alt="سوری احمدی"
+           onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';">
+      <div class="hero-fallback" id="heroFallback">س.ا</div>
+      <div class="hero-gradient"></div>
+      <img class="hero-logo" src="forever-icon-trim.png" alt="Forever">
+      <div class="hero-text">
+        <p class="name-fa">سوری احمدی</p>
+        <p class="name-en">Souri Ahmadi</p>
+      </div>
+    </div>
+
+    <div class="body-pad">
+
+    <div class="role-zone">
+      <div class="role-pill">SUPERVISOR</div>
+    </div>
+    <p class="role-sub">سرپرست فروش · Forever Shop</p>
+
+    <div class="divider"><span></span><img src="forever-icon-trim.png" alt=""><span></span></div>
+
+    <div class="actions">
+      <a class="action" href="tel:+989919191887">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>تماس</span>
+      </a>
+      <a class="action" href="https://wa.me/989919191887" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M8.5 9.8s.3-1 1-1 1.3 1.7 1.7 2.2c.4.5 1.6 1.7 2.3 2.1.5.3 1.5.6 1.9-.3"/></svg>
+        <span>واتساپ</span>
+      </a>
+      <a class="action" href="https://www.instagram.com/forevershopir?igsh=b2Nwdm9uZGo5ZDZ2" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6l2-3h4l2 3"/><circle cx="12" cy="13" r="3.6"/></svg>
+        <span>اینستاگرام</span>
+      </a>
+    </div>
+
+    <button class="cta" id="saveContactBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#181205" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 10l5 5 5-5"/><path d="M5 21h14a2 2 0 0 0 2-2v-3M5 21a2 2 0 0 1-2-2v-3"/></svg>
+      ذخیره مخاطب در گوشی
+    </button>
+
+    <div class="qr-zone">
+      <div class="qr-frame">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <img id="qrImg" alt="کد QR کارت ویزیت" width="150" height="150">
+      </div>
+      <p class="qr-cap">این کد را اسکن کنید تا اطلاعات تماس به‌طور خودکار در مخاطبین شما ذخیره شود</p>
+    </div>
+
+    <div class="share-row">
+      <button class="share-btn" id="shareBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        اشتراک‌گذاری کارت
+      </button>
+    </div>
+
+    <div class="footer">
+      <div class="brand-row">
+        <img src="forever-icon-trim.png" alt="">
+        <span class="brand">Forever Shop</span>
+      </div>
+      <div class="handle">@forevershopir</div>
+    </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ---------- Contact data (برای تغییر اطلاعات همین بخش را ویرایش کنید) ----------
+  const contact = {
+    firstName: "Souri",
+    lastName: "Ahmadi",
+    fullNameFa: "سوری احمدی",
+    org: "Forever Shop",
+    title: "Supervisor",
+    phone: "+989919191887",
+    instagram: "https://www.instagram.com/forevershopir?igsh=b2Nwdm9uZGo5ZDZ2"
+  };
+
+  function buildVCard(){
+    return [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      `N:${contact.lastName};${contact.firstName};;;`,
+      `FN:${contact.firstName} ${contact.lastName}`,
+      `ORG:${contact.org}`,
+      `TITLE:${contact.title}`,
+      `TEL;TYPE=CELL,VOICE:${contact.phone}`,
+      `item1.URL:${contact.instagram}`,
+      "item1.X-ABLabel:Instagram",
+      "END:VCARD"
+    ].join("\r\n");
+  }
+
+  // ---------- QR code (encodes the vCard so scanning saves the contact directly) ----------
+  const vcard = buildVCard();
+  const qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=" + encodeURIComponent(vcard);
+  document.getElementById("qrImg").src = qrUrl;
+
+  // ---------- Save contact button ----------
+  document.getElementById("saveContactBtn").addEventListener("click", () => {
+    const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Souri-Ahmadi.vcf";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("مخاطب در حال ذخیره است…");
+  });
+
+  // ---------- Share button ----------
+  document.getElementById("shareBtn").addEventListener("click", async () => {
+    const shareData = {
+      title: "سوری احمدی | Forever Shop",
+      text: "کارت ویزیت دیجیتال سوری احمدی",
+      url: location.href
+    };
+    if (navigator.share) {
+      try { await navigator.share(shareData); } catch(e){}
+    } else {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        showToast("لینک کارت کپی شد");
+      } catch(e){
+        showToast("امکان کپی لینک نبود");
+      }
+    }
+  });
+
+  function showToast(msg){
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(showToast._tm);
+    showToast._tm = setTimeout(()=> t.classList.remove("show"), 2400);
+  }
+
+  // ---------- tilt / foil sheen on pointer move (skips touch to avoid scroll jank) ----------
+  const card = document.getElementById("card");
+  const stage = document.querySelector(".stage");
+  function handleMove(e){
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    const rx = (0.5 - y) * 10;
+    const ry = (x - 0.5) * 10;
+    card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    card.style.setProperty("--mx", `${x*100}%`);
+    card.style.setProperty("--my", `${y*100}%`);
+    card.classList.add("active");
+  }
+  if (window.matchMedia("(pointer: fine)").matches) {
+    stage.addEventListener("mousemove", handleMove);
+    stage.addEventListener("mouseleave", () => {
+      card.style.transform = "perspective(1000px) rotateX(0) rotateY(0)";
+      card.classList.remove("active");
+    });
+  }
+</script>
+</body>
+</html>
